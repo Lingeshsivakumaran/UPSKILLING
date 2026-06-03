@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!-- TASK 1 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    <!-- TASK 16 -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- TASK 42 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <link rel="stylesheet" href="../Module1-CSS 3/styles.css">
+</head>
+<body>
+
+    <!-- TASK 2 -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            
+            <div class="nav-brand">
+                <a href="#home">🎉 Community Portal</a>
+            </div>
+
+            <!-- TASK 22 -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <!-- TASK 18 -->
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#contact">Contact</a></li>
+                
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- TASK 3, TASK 12, TASK 14, TASK 15 -->
+    <section id="home">
+        <div id="welcomeBanner">
+            <h1>Welcome to Local Community Event Portal</h1>
+            <p>Discover amazing events happening in your neighborhood</p>
+            
+            <p class="highlight">
+                <span style="color:red;font-weight:bold">
+                    🎁 Free Registration Today!
+                </span>
+            </p>
+
+            <a href="#register" class="cta-button">Register Now</a>
+        </div>
+    </section>
+
+    <!-- TASK 4, TASK 20, TASK 26, TASK 32 -->
+    <section id="events">
+        <h2>🎪 Upcoming Community Events</h2>
+
+        <!-- TASK 33 -->
+        <div class="filter-container">
+            <label for="categoryFilter">Filter by Category:</label>
+            <select id="categoryFilter" onchange="filterEventsByCategory(this.value)">
+                <option value="all">All Events</option>
+                <option value="music">Music</option>
+                <option value="sports">Sports</option>
+                <option value="education">Education</option>
+                <option value="food">Food</option>
+                <option value="literature">Literature</option>
+            </select>
+
+            <!-- TASK 33 -->
+            <input type="text" id="eventSearch" placeholder="🔍 Search events..."
+                   onkeydown="searchEvents(event)">
+        </div>
+
+        <!-- TASK 32 -->
+        <div id="eventCardsContainer" class="event-grid">
+            
+        </div>
+    </section>
+
+    <!-- TASK 5, TASK 33, TASK 19 -->
+    <section id="gallery">
+        <h2>📸 Event Gallery</h2>
+
+        <!-- TASK 19 -->
+        <table id="galleryTable">
+            
+            <tr>
+                <td>
+                    <figure>
+                        <img src="../images/event1.jpg"
+                             alt="Music Festival crowd enjoying live performance"
+                             title="Music Festival 2025"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Music Festival 2025</figcaption>
+                    </figure>
+                </td>
+                <td>
+                    <figure>
+                        <img src="../images/event2.jpg"
+                             alt="Athletes competing in the community sports meet"
+                             title="Annual Sports Meet"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Annual Sports Meet</figcaption>
+                    </figure>
+                </td>
+                <td>
+                    <figure>
+                        <img src="../images/event3.jpg"
+                             alt="Participants learning in a hands-on workshop"
+                             title="Tech Workshop"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Tech Workshop</figcaption>
+                    </figure>
+                </td>
+            </tr>
+            
+            <tr>
+                <td>
+                    <figure>
+                        <img src="../images/event4.jpg"
+                             alt="Colorful food stalls at the food carnival"
+                             title="Food Carnival"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Food Carnival</figcaption>
+                    </figure>
+                </td>
+                <td>
+                    <figure>
+                        <img src="../images/event5.jpg"
+                             alt="Visitors browsing books at the community book fair"
+                             title="Book Fair"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Book Fair</figcaption>
+                    </figure>
+                </td>
+                <td>
+                    <figure>
+                        <img src="../images/event6.jpg"
+                             alt="Art exhibition showcasing local artists"
+                             title="Art Exhibition"
+                             ondblclick="enlargeImage(this)">
+                        <figcaption>Art Exhibition</figcaption>
+                    </figure>
+                </td>
+            </tr>
+        </table>
+        
+        <p class="gallery-tip">💡 Double-click any image to enlarge it</p>
+    </section>
+
+    <!-- TASK 6, TASK 34, TASK 33, TASK 27, TASK 40 -->
+    <section id="register">
+        <h2>📝 Event Registration</h2>
+
+        <form id="registrationForm" onsubmit="return handleRegistration(event)">
+            
+            <div class="form-group">
+                <label for="regName">Full Name *</label>
+                <input type="text" id="regName" name="name"
+                       placeholder="Enter your full name"
+                       required autofocus>
+                <!-- TASK 34 -->
+                <span class="error-msg" id="nameError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="regEmail">Email Address *</label>
+                <input type="email" id="regEmail" name="email"
+                       placeholder="your.email@example.com"
+                       required>
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <!-- TASK 33 -->
+            <div class="form-group">
+                <label for="regPhone">Phone Number *</label>
+                <input type="tel" id="regPhone" name="phone"
+                       placeholder="Enter 10-digit phone number"
+                       required
+                       onblur="validatePhone(this)">
+                <span class="error-msg" id="phoneError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="regDate">Preferred Date *</label>
+                <input type="date" id="regDate" name="date" required>
+                <span class="error-msg" id="dateError"></span>
+            </div>
+
+            <!-- TASK 6 -->
+            <div class="form-group">
+                <label for="regEventType">Event Type *</label>
+                <select id="regEventType" name="eventType" required>
+                    <option value="">-- Select Event Type --</option>
+                    <option value="music">Music Festival</option>
+                    <option value="sports">Sports Meet</option>
+                    <option value="education">Workshop</option>
+                    <option value="food">Food Carnival</option>
+                    <option value="literature">Book Fair</option>
+                </select>
+                <span class="error-msg" id="eventTypeError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="regMessage">Message</label>
+                <textarea id="regMessage" name="message"
+                          placeholder="Any special requirements or questions..."
+                          rows="4"></textarea>
+                <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <!-- TASK 33 -->
+            <button type="submit" id="registerBtn" class="btn-primary">
+                Register Now
+            </button>
+
+            <!-- TASK 39 -->
+            <div id="loadingSpinner" class="spinner" style="display:none;">
+                <div class="spinner-circle"></div>
+                <p>Processing registration...</p>
+            </div>
+
+            <!-- TASK 6 -->
+            <output id="registrationOutput" class="form-output"></output>
+        </form>
+    </section>
+
+    <!-- TASK 7, TASK 33 -->
+    <section id="feedback">
+        <h2>💬 Share Your Feedback</h2>
+
+        <form id="feedbackForm" onsubmit="return handleFeedback(event)">
+            
+            <div class="form-group">
+                <label for="fbPhone">Phone Number</label>
+                <input type="tel" id="fbPhone" name="phone"
+                       placeholder="Enter your phone number"
+                       onblur="validatePhone(this)">
+                <span class="error-msg" id="fbPhoneError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="fbEvent">Select Event</label>
+                <select id="fbEvent" name="event">
+                    <option value="">-- Select an Event --</option>
+                    <option value="music">Music Festival</option>
+                    <option value="sports">Sports Meet</option>
+                    <option value="education">Workshop</option>
+                    <option value="food">Food Carnival</option>
+                    <option value="literature">Book Fair</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="fbText">Your Feedback</label>
+                <textarea id="fbText" name="feedback"
+                          placeholder="Tell us about your experience..."
+                          rows="5"
+                          onkeyup="updateCharCount()"></textarea>
+                <!-- TASK 33 -->
+                <p class="char-counter">Characters Typed: <span id="charCount">0</span></p>
+            </div>
+            
+            <button type="submit" class="btn-primary">Submit Feedback</button>
+
+            <output id="feedbackOutput" class="form-output"></output>
+        </form>
+    </section>
+
+    <!-- TASK 8, TASK 37 -->
+    <section id="video">
+        <h2>🎬 Promo Video</h2>
+
+        <div class="video-container">
+            <!-- TASK 37 -->
+            <video id="promoVideo" controls
+                   oncanplay="videoReady()"
+                   poster="images/event1.jpg">
+                <source src="videos/promo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <p id="videoStatus" class="video-status">⏳ Loading video...</p>
+        </div>
+    </section>
+
+    <!-- TASK 9, TASK 36 -->
+    <section id="contact">
+        <h2>📍 Find Nearby Events</h2>
+
+        <div class="geo-container">
+            <button id="geoBtn" class="btn-primary" onclick="findNearbyEvents()">
+                📍 Find Nearby Events
+            </button>
+            
+            <div id="geoResults" class="geo-results" style="display:none;">
+                <p><strong>Latitude:</strong> <span id="geoLat">—</span></p>
+                <p><strong>Longitude:</strong> <span id="geoLng">—</span></p>
+                <p><strong>Accuracy:</strong> <span id="geoAcc">—</span> meters</p>
+            </div>
+            
+            <p id="geoError" class="error-msg"></p>
+        </div>
+    </section>
+
+    <!-- TASK 10, TASK 21 -->
+    <section id="news">
+        <h2>📰 Community News</h2>
+
+        <article id="newsArticle" class="news-article">
+            <h3>Building a Stronger Community Through Events and Togetherness</h3>
+
+            <p>Our local community is a vibrant tapestry of diverse cultures and shared experiences. Over the past year, community participation has surged dramatically, with residents from all backgrounds coming together to celebrate, learn, and grow through a wide range of exciting events and programs. The Community Event Portal was created as a centralized hub where residents can discover upcoming events, register instantly, and share valuable feedback to help shape future programming and build stronger neighborhood connections for everyone involved.</p>
+
+            <p>This season features an extraordinary lineup of community gatherings. The Annual Music Festival brings together over fifteen local bands performing jazz, blues, rock, and folk music, alongside food stalls, art installations, and a dedicated children's activity zone. The Community Sports Meet has evolved from a small fitness gathering into a full-scale sporting event with track and field competitions, basketball tournaments, swimming races, and a community marathon, now featuring inclusive categories for senior citizens and differently-abled participants to ensure everyone can showcase their abilities.</p>
+
+            <p>Our popular Workshop Series covers technology, digital literacy, arts and crafts, gardening, cooking, financial planning, and a new sustainable living program teaching composting, recycling, and energy conservation. The beloved Food Carnival celebrates culinary diversity with over fifty stalls representing Indian, Chinese, Italian, Mexican, Thai, and Middle Eastern cuisines, plus cooking competitions, live chef demonstrations, and a children's cooking corner that encourages young participants to develop healthy eating habits and basic culinary skills in a supervised, fun environment.</p>
+
+            <p>The Book Fair, organized with local libraries and independent bookstores, attracted over two thousand visitors last year. This year it expands to include author meet-and-greet sessions, book reading circles, poetry slams, storytelling workshops, and panel discussions on contemporary literature. Community feedback drives continuous improvement across all events, with last year's suggestions leading to better parking, more accessible venues, extended timings, and dedicated quiet zones for those preferring a calmer atmosphere at each community gathering.</p>
+
+            <p>Looking ahead, exciting new initiatives are underway including a monthly night market for local artisans and small business owners, a community garden project transforming unused lots into green growing spaces, and a mentorship program connecting experienced professionals with young adults seeking career guidance and personal development opportunities. These projects reflect our community's unwavering commitment to growth, inclusivity, and the shared belief that together we can build a neighborhood that every resident is truly proud to call home. Join us in making our community stronger, more connected, and more vibrant than ever before through participation, volunteering, and shared enthusiasm for local events.</p>
+        </article>
+    </section>
+
+    <!-- TASK 38, TASK 39 -->
+    <section id="fetchedEvents">
+        <h2>🌐 Community Announcements (Live Feed)</h2>
+        <div id="fetchSpinner" class="spinner" style="display:none;">
+            <div class="spinner-circle"></div>
+            <p>Loading announcements...</p>
+        </div>
+        <div id="fetchedEventsContainer" class="fetched-grid">
+            
+        </div>
+    </section>
+
+    <!-- TASK 35 -->
+    <section id="preferences">
+        <h2>⚙️ Your Preferences</h2>
+        <div class="preferences-container">
+            <p>Your preferred event type:
+                <strong id="prefDisplay">Not set</strong>
+            </p>
+            <button id="clearPrefBtn" class="btn-secondary" onclick="clearPreferences()">
+                🗑️ Clear Preferences
+            </button>
+        </div>
+    </section>
+    
+    <footer id="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Local Community Event Portal. All Rights Reserved.</p>
+            <p>Built with ❤️ for our community</p>
+        </div>
+    </footer>
+
+    <!-- TASK 5, TASK 33 -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImage" class="modal-content" alt="Enlarged gallery image">
+    </div>
+    
+    <canvas id="particleCanvas"></canvas>
+    
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+        ↑
+    </button>
+    
+    <script src="../Module1-JS/main.js"></script>
+</body>
+</html>
